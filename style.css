@@ -1,0 +1,105 @@
+:root {
+    --pixel-size: 4px;
+    --bg-color: #111;
+    --accent-color: #00ffcc;
+    --ui-panel: rgba(0, 0, 0, 0.9);
+    --gold: #ffcc00;
+}
+
+body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background-color: var(--bg-color);
+    font-family: 'Courier New', Courier, monospace;
+    color: white; user-select: none; touch-action: none;
+}
+
+#game-container {
+    position: relative; width: 100vw; height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+}
+
+canvas {
+    image-rendering: pixelated; display: block;
+    background: #222; box-shadow: 0 0 50px rgba(0,0,0,0.9);
+    max-width: 100%; max-height: 100%;
+}
+
+#crt-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    background-size: 100% 4px, 3px 100%; pointer-events: none; z-index: 10;
+}
+
+#ui-layer {
+    position: absolute; top: 20px; left: 20px; right: 20px;
+    pointer-events: none; z-index: 20; display: flex; justify-content: space-between;
+    text-shadow: 2px 2px #000;
+}
+
+.stat { font-size: 18px; margin-bottom: 2px; }
+.stat span { color: var(--accent-color); font-weight: bold; }
+
+/* Relocated Mission HUD to Top Right */
+#mission-hud {
+    position: absolute; top: 80px; right: 20px;
+    background: rgba(0,0,0,0.85); padding: 10px 15px; border: 2px solid var(--gold);
+    z-index: 20; text-align: right; pointer-events: none; min-width: 200px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.overlay-screen {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    text-align: center; background: var(--ui-panel); padding: 30px;
+    border: 4px solid var(--accent-color); z-index: 30; min-width: 340px;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
+    max-height: 90vh; overflow-y: auto;
+}
+
+h1 { font-size: 32px; margin: 0 0 15px 0; color: var(--accent-color); letter-spacing: 2px; }
+h2 { font-size: 18px; color: #888; text-transform: uppercase; margin: 15px 0 10px 0; }
+
+.selector-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+
+.color-btn { width: 35px; height: 35px; border: 3px solid #444; cursor: pointer; }
+.color-btn.active { border-color: white; transform: scale(1.1); }
+
+.type-btn {
+    background: #222; border: 2px solid #444; color: #888;
+    padding: 8px 12px; cursor: pointer; font-family: inherit; font-size: 12px;
+}
+.type-btn.active { border-color: var(--accent-color); color: var(--accent-color); }
+
+.mission-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0;
+}
+.mission-btn {
+    background: #222; border: 2px solid #444; color: white; padding: 10px; cursor: pointer; font-family: inherit;
+}
+.mission-btn:hover { border-color: var(--gold); }
+.mission-btn.active { background: var(--gold); color: black; border-color: white; }
+
+button.primary {
+    background: var(--accent-color); color: black; border: none;
+    padding: 15px 30px; font-size: 18px; font-family: inherit;
+    cursor: pointer; font-weight: bold; width: 100%; margin-top: 20px;
+}
+
+.summary-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin: 15px 0; background: rgba(255,255,255,0.05); padding: 15px;
+}
+.summary-item label { font-size: 10px; color: #888; display: block; }
+.summary-item value { font-size: 16px; font-weight: bold; }
+
+#mobile-controls {
+    position: absolute; bottom: 100px; width: 100%;
+    display: flex; justify-content: space-around; z-index: 40; display: none;
+}
+.btn-touch {
+    width: 65px; height: 65px; background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.3); border-radius: 50%;
+    display: flex; justify-content: center; align-items: center; font-size: 24px;
+}
+
+.hidden { display: none !important; }
